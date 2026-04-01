@@ -15,7 +15,7 @@ img = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
 add_val = 50
 mul_val = 2
 
-# 연산
+# op
 img_add = cv2.add(img, add_val)
 img_sub = cv2.subtract(img, add_val)
 img_mul = cv2.multiply(img, mul_val)
