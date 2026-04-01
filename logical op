@@ -1,0 +1,36 @@
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+from google.colab import files
+
+# 이미지 업로드
+print("upload an image")
+uploaded = files.upload()
+filename = list(uploaded.keys())[0]
+
+img = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
+
+# 가운데 영역 마스크
+mask = np.zeros_like(img)
+h, w = img.shape
+
+cv2.rectangle(mask, (w//4, h//4), (w*3//4, h*3//4), 255, -1)
+
+# 논리 연산
+img_and = cv2.bitwise_and(img, mask)
+img_or = cv2.bitwise_or(img, mask)
+img_not = cv2.bitwise_not(img)
+
+# 출력
+results = [img, mask, img_and, img_or, img_not]
+titles = ['Original', 'Mask', 'AND', 'OR', 'NOT']
+
+plt.figure(figsize=(15,3))
+for i in range(len(results)):
+    plt.subplot(1,5,i+1)
+    plt.imshow(results[i], cmap='gray')
+    plt.title(titles[i])
+    plt.axis('off')
+
+plt.tight_layout()
+plt.show()
