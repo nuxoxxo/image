@@ -3,25 +3,25 @@ import numpy as np
 import matplotlib.pyplot as plt
 from google.colab import files
 
-# 이미지 업로드
+#이미지 업로드
 print("upload an image")
 uploaded = files.upload()
 filename = list(uploaded.keys())[0]
 
-# 흑백 처리
+#흑백 처리
 img = cv2.imread(filename, cv2.IMREAD_GRAYSCALE)
 
-# 연산용 값 설정
+#연산용 값 설정
 add_val = 50
 mul_val = 2
 
-# op
+#op
 img_add = cv2.add(img, add_val)
 img_sub = cv2.subtract(img, add_val)
 img_mul = cv2.multiply(img, mul_val)
 img_div = cv2.divide(img, mul_val)
 
-# 결과 
+#결과 
 results = [img, img_add, img_sub, img_mul, img_div]
 titles = ['Original', '+50', '-50', '*2', '/2']
 
